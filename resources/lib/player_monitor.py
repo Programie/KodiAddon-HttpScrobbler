@@ -66,7 +66,8 @@ class PlayerMonitor(xbmc.Player):
             return None
 
         media_type = self.video_info.get("type")
-        if not isinstance(media_type, str):
+        if media_type not in ("movie", "episode"):
+            log_message(f"Ignoring media type '{media_type}'", xbmc.LOGDEBUG)
             return None
 
         try:
